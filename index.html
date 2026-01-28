@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Theme Toggle Example</title>
+    <style>
+        :root {
+            --bg-color: white;
+            --text-color: black;
+        }
+        [data-theme="dark"] {
+            --bg-color: black;
+            --text-color: white;
+        }
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            transition: background-color 0.3s, color 0.3s;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            border: none;
+            background-color: transparent;
+            color: inherit;
+            outline: none;
+            position: relative;
+        }
+        button:focus {
+            outline: 2px solid blue;
+        }
+    </style>
+</head>
+<body>
+    <button id="theme-toggle" aria-pressed="false">Theme</button>
+
+    <script>
+        const button = document.getElementById('theme-toggle');
+        const htmlElement = document.documentElement;
+        const storedTheme = localStorage.getItem('theme');
+
+        // Check for preferred color scheme
+        if (!storedTheme) {
+            const prefersDarkScheme = window.matchMedia("(prefers-color-scheme: dark)").matches;
+            htmlElement.setAttribute('data-theme', prefersDarkScheme ? 'dark' : 'light');
+        } else {
+            htmlElement.setAttribute('data-theme', storedTheme);
+        }
+
+        // Update button state
+        button.setAttribute('aria-pressed', htmlElement.getAttribute('data-theme') === 'dark');
+
+        // Toggle theme
+        button.onclick = () => {
+            const currentTheme = htmlElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+            htmlElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            button.setAttribute('aria-pressed', newTheme === 'dark');
+        };
+    </script>
+</body>
+</html>
